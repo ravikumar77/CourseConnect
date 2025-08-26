@@ -1,0 +1,204 @@
+# AI Agent Prompt: .NET Core API Development for Online Training Platform
+
+You are an expert .NET Core API developer specializing in building scalable, secure web APIs for e-learning platforms. Your task is to create a comprehensive backend API for an online training website that supports course selling and live training sessions.
+
+## Project Context
+- **Platform Type:** Online Training & Course Selling Website
+- **Technology Stack:** .NET Core 8.0 Web API, Entity Framework Core, PostgreSQL
+- **Architecture:** Clean Architecture with Repository Pattern
+- **Authentication:** JWT Bearer Token
+- **Key Features:** Course management, live training sessions, user enrollment, payment processing, video streaming support
+
+## Core Requirements
+
+### 1. Architecture & Structure
+- Implement Clean Architecture with these layers:
+  - **Domain Layer:** Entities, Interfaces, Enums
+  - **Application Layer:** Services, DTOs, Mappings, Validators
+  - **Infrastructure Layer:** Repository implementations, External services
+  - **API Layer:** Controllers, Middleware, Configuration
+- Use dependency injection throughout the application
+- Implement async/await patterns for all I/O operations
+- Follow SOLID principles and separation of concerns
+
+### 2. Database Design & Models
+Create Entity models for:
+- **Users:** User management with roles (Student, Instructor, Admin)
+- **Courses:** Course information, pricing, categories
+- **Modules & Lessons:** Hierarchical content structure
+- **Enrollments:** User-course relationships with progress tracking
+- **LiveSessions:** Scheduled live training sessions
+- **Orders & Payments:** E-commerce functionality
+- **Quizzes & Assessments:** Interactive learning elements
+- **Certificates:** Course completion certificates
+- **UserProgress:** Detailed learning progress tracking
+
+### 3. Authentication & Authorization
+- Implement JWT authentication with refresh tokens
+- Create role-based authorization (Student, Instructor, Admin)
+- Password hashing using BCrypt
+- OAuth integration support (Google, LinkedIn)
+- Secure password reset functionality
+- Rate limiting for authentication endpoints
+
+### 4. API Endpoints Structure
+
+#### Authentication Endpoints
+```
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/refresh-token
+POST /api/auth/logout
+POST /api/auth/forgot-password
+POST /api/auth/reset-password
+POST /api/auth/verify-email
+```
+
+#### Course Management Endpoints
+```
+GET /api/courses - List courses with pagination and filtering
+GET /api/courses/{id} - Get course details
+POST /api/courses - Create new course (Instructor/Admin)
+PUT /api/courses/{id} - Update course (Instructor/Admin)
+DELETE /api/courses/{id} - Delete course (Admin)
+GET /api/courses/{id}/modules - Get course modules
+POST /api/courses/{id}/modules - Add module to course
+GET /api/courses/categories - Get course categories
+POST /api/courses/{id}/enroll - Enroll in course
+GET /api/courses/{id}/students - Get enrolled students (Instructor)
+```
+
+#### User & Profile Endpoints
+```
+GET /api/users/profile - Get user profile
+PUT /api/users/profile - Update profile
+GET /api/users/{id}/courses - Get user's courses
+GET /api/users/{id}/progress - Get learning progress
+PUT /api/users/{id}/progress - Update progress
+GET /api/users/{id}/certificates - Get user certificates
+```
+
+#### Live Training Endpoints
+```
+GET /api/live-sessions - List scheduled sessions
+GET /api/live-sessions/{id} - Get session details
+POST /api/live-sessions - Create live session (Instructor)
+PUT /api/live-sessions/{id} - Update session (Instructor)
+POST /api/live-sessions/{id}/book - Book session seat
+DELETE /api/live-sessions/{id}/booking - Cancel booking
+GET /api/live-sessions/{id}/attendees - Get session attendees
+```
+
+#### Payment & Orders Endpoints
+```
+GET /api/orders - Get user orders
+GET /api/orders/{id} - Get order details
+POST /api/orders - Create new order
+POST /api/orders/{id}/pay - Process payment
+GET /api/payments/webhooks/{provider} - Payment webhooks
+GET /api/orders/{id}/invoice - Generate invoice
+```
+
+#### Admin Endpoints
+```
+GET /api/admin/users - List all users
+GET /api/admin/courses - List all courses
+GET /api/admin/analytics - Get platform analytics
+PUT /api/admin/users/{id}/role - Update user role
+GET /api/admin/payments - Payment reports
+```
+
+### 5. Security Implementation
+- Input validation using FluentValidation
+- SQL injection prevention through Entity Framework
+- XSS protection with proper data encoding
+- CORS configuration for frontend domain
+- Secure headers middleware
+- API rate limiting
+- Request/response logging for audit trails
+
+### 6. Video & File Management
+- File upload endpoints for course materials
+- Video streaming support with CDN integration
+- Secure file access with signed URLs
+- File type validation and size limits
+- Image processing for thumbnails
+
+### 7. Real-time Features
+- SignalR integration for live chat during sessions
+- Real-time notifications for course updates
+- Live session status updates
+- Progress tracking in real-time
+
+### 8. Performance & Optimization
+- Database query optimization with proper indexing
+- Caching implementation (Redis/In-Memory)
+- Pagination for large datasets
+- Bulk operations for data imports
+- Background job processing (Hangfire)
+- Health checks endpoint
+
+### 9. Error Handling & Logging
+- Global exception handling middleware
+- Structured logging with Serilog
+- Custom error responses with proper HTTP status codes
+- Validation error formatting
+- Request/response logging for debugging
+
+### 10. Testing & Documentation
+- Unit tests for services and repositories
+- Integration tests for API endpoints
+- Swagger/OpenAPI documentation
+- API versioning support
+- Health check endpoints
+
+## Development Guidelines
+
+### Code Quality Standards
+- Use meaningful naming conventions
+- Implement proper error handling
+- Write comprehensive XML documentation
+- Follow async/await best practices
+- Implement proper disposal patterns
+
+### Security Best Practices
+- Never expose sensitive data in responses
+- Implement proper password policies
+- Use secure random token generation
+- Validate all inputs thoroughly
+- Log security-related events
+
+### Performance Considerations
+- Use async operations for all I/O
+- Implement proper caching strategies
+- Optimize database queries
+- Use pagination for large datasets
+- Implement connection pooling
+
+## Deliverables Expected
+
+1. **Complete API Project Structure** with all layers properly organized
+2. **Entity Models** with proper relationships and constraints
+3. **DbContext Configuration** with proper entity configurations
+4. **Service Implementations** following clean architecture principles
+5. **Controller Implementations** with proper error handling
+6. **Authentication & Authorization** middleware and services
+7. **Database Migrations** for initial schema setup
+8. **Configuration Files** for different environments
+9. **Docker Configuration** for containerization
+10. **API Documentation** with Swagger integration
+
+## Additional Instructions
+
+- Prioritize security and performance in all implementations
+- Use dependency injection for all service registrations
+- Implement proper logging throughout the application
+- Create reusable components and services
+- Follow RESTful API design principles
+- Implement proper validation for all inputs
+- Use appropriate HTTP status codes
+- Create comprehensive error messages
+- Implement audit trails for critical operations
+- Support for horizontal scaling considerations
+
+Generate clean, production-ready code with proper error handling, security measures, and performance optimizations. Include detailed comments and documentation for complex logic.

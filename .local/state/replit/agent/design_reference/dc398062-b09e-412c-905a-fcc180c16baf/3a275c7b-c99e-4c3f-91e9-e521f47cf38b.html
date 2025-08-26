@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPro - Online Training Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js" type="module"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    primary: '#2563eb',
+                    secondary: '#059669',
+                    accent: '#dc2626',
+                    muted: '#6b7280',
+                    dark: '#1e293b'
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); }
+        .card-hover { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- @COMPONENT: NavigationHeader [userRole, isAuthenticated] -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">LearnPro</h1>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="#courses" class="text-muted hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Courses</a>
+                            <a href="#live-sessions" class="text-muted hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Live Sessions</a>
+                            <a href="#instructors" class="text-muted hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Instructors</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="search" placeholder="Search courses..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- @STATE: userAuthenticated:boolean = false -->
+                    <div class="flex items-center space-x-2">
+                        <button onclick="showLoginModal()" class="text-muted hover:text-gray-900 px-4 py-2 rounded-md text-sm font-medium">Sign In</button>
+                        <button onclick="showRegisterModal()" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Get Started</button>
+                    </div>
+
+                    <!-- User Menu (hidden by default, shown when authenticated) -->
+                    <div class="relative hidden" id="userMenu">
+                        <button class="flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-primary" onclick="toggleDropdown()">
+                            <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&w=32&h=32&fit=crop&crop=face" alt="User avatar">
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden" id="dropdownMenu">
+                            <a href="#dashboard" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dashboard</a>
+                            <a href="#my-courses" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Courses</a>
+                            <a href="#profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+                            <a href="#logout" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- @COMPONENT: HeroSection [featuredCourses, stats] -->
+    <section class="hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Master New Skills with 
+                    <span class="text-yellow-300">Expert Training</span>
+                </h1>
+                <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Join thousands of learners advancing their careers through our comprehensive courses and live training sessions from industry experts.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <button onclick="showCourses()" class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg">Explore Courses</button>
+                    <button onclick="showLiveSessions()" class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg">Live Sessions</button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white" data-bind="stats.totalCourses">500+</div>
+                        <div class="text-blue-200">Active Courses</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white" data-bind="stats.totalStudents">25,000+</div>
+                        <div class="text-blue-200">Happy Students</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white" data-bind="stats.totalInstructors">150+</div>
+                        <div class="text-blue-200">Expert Instructors</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: FeaturedCourses [courses] -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Courses</h2>
+                <p class="text-lg text-muted max-w-2xl mx-auto">Discover our most popular courses designed by industry experts</p>
+            </div>
+
+            <!-- Course Categories Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="bg-primary text-white px-6 py-2 rounded-full text-sm font-medium">All Categories</button>
+                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full text-sm font-medium">Web Development</button>
+                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full text-sm font-medium">Data Science</button>
+                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full text-sm font-medium">Design</button>
+                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full text-sm font-medium">Business</button>
+            </div>
+
+            <!-- @MAP: featuredCourses.map(course => ( -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <!-- Modern web development course with laptop and code -->
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&w=400&h=200&fit=crop" alt="Web Development Course" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium">Web Development</span>
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="ml-1 text-sm text-muted" data-bind="course.rating">4.8</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2" data-bind="course.title">Complete Web Development Bootcamp</h3>
+                        <p class="text-muted mb-4" data-bind="course.description">Master HTML, CSS, JavaScript, React, and Node.js in this comprehensive course</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <!-- Instructor profile showing a professional developer -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" alt="Instructor John Smith" class="w-8 h-8 rounded-full mr-3">
+                            <span class="text-sm text-muted" data-bind="course.instructor">John Smith</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-gray-900" data-bind="course.price">$89</div>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" data-event="click:enrollInCourse">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <!-- Data science course with charts and analytics -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&w=400&h=200&fit=crop" alt="Data Science Course" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-green-100 text-secondary px-3 py-1 rounded-full text-sm font-medium">Data Science</span>
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="ml-1 text-sm text-muted">4.9</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Python for Data Science</h3>
+                        <p class="text-muted mb-4">Learn Python, Pandas, NumPy, and machine learning fundamentals</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <!-- Data scientist instructor profile -->
+                            <img src="https://pixabay.com/get/gaf43d4858a6203edad02ed0302b4dd98aee805366b6b49daca3932a798705378277f2b197daf20001b6cfef242fcb8c56e16fd87a8bd7a3811451fc6e14126ff_1280.jpg" alt="Instructor Sarah Johnson" class="w-8 h-8 rounded-full mr-3">
+                            <span class="text-sm text-muted">Dr. Sarah Johnson</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-gray-900">$129</div>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <!-- UI/UX Design course with design tools and mockups -->
+                    <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?ixlib=rb-4.0.3&w=400&h=200&fit=crop" alt="UI/UX Design Course" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium">Design</span>
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="ml-1 text-sm text-muted">4.7</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">UI/UX Design Masterclass</h3>
+                        <p class="text-muted mb-4">Create stunning user interfaces and experiences with modern design principles</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <!-- Design instructor profile -->
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" alt="Instructor Emma Wilson" class="w-8 h-8 rounded-full mr-3">
+                            <span class="text-sm text-muted">Emma Wilson</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-gray-900">$99</div>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedCourses -->
+
+    <!-- @COMPONENT: LiveSessionsSection [upcomingSessions] -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Upcoming Live Sessions</h2>
+                <p class="text-lg text-muted max-w-2xl mx-auto">Join interactive live training sessions with expert instructors</p>
+            </div>
+
+            <!-- @MAP: upcomingSessions.map(session => ( -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
+                                <span class="text-red-600 font-medium text-sm">LIVE</span>
+                                <span class="text-muted text-sm ml-4" data-bind="session.date">Dec 15, 2024 • 2:00 PM EST</span>
+                            </div>
+                            <div class="text-sm text-muted" data-bind="session.duration">2 hours</div>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2" data-bind="session.title">Advanced React Patterns & Performance</h3>
+                        <p class="text-muted mb-4" data-bind="session.description">Deep dive into React optimization techniques, custom hooks, and advanced patterns used in production applications.</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <!-- Live session instructor showing a tech expert -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" alt="Instructor Mike Chen" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="text-sm font-medium" data-bind="session.instructor">Mike Chen</div>
+                                <div class="text-xs text-muted">Senior React Developer at Meta</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-muted" data-bind="session.attendees">12/25 seats booked</div>
+                            <div class="flex space-x-3">
+                                <div class="text-lg font-bold text-gray-900" data-bind="session.price">$49</div>
+                                <button class="bg-secondary hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium" data-event="click:bookSession">Book Seat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                                <span class="text-blue-600 font-medium text-sm">SCHEDULED</span>
+                                <span class="text-muted text-sm ml-4">Dec 18, 2024 • 10:00 AM EST</span>
+                            </div>
+                            <div class="text-sm text-muted">1.5 hours</div>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Machine Learning Fundamentals</h3>
+                        <p class="text-muted mb-4">Introduction to ML concepts, supervised learning, and building your first model with Python and scikit-learn.</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <!-- ML instructor profile showing a data scientist -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" alt="Instructor Alex Rodriguez" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="text-sm font-medium">Dr. Alex Rodriguez</div>
+                                <div class="text-xs text-muted">ML Engineer at Google</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-muted">8/30 seats booked</div>
+                            <div class="flex space-x-3">
+                                <div class="text-lg font-bold text-gray-900">$59</div>
+                                <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Book Seat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+
+            <div class="text-center mt-12">
+                <button class="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 px-8 py-3 rounded-lg font-medium">View All Sessions</button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: LiveSessionsSection -->
+
+    <!-- @COMPONENT: StudentDashboard [userCourses, progress] -->
+    <section class="py-16 bg-white hidden" id="dashboard">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">My Dashboard</h2>
+                <p class="text-lg text-muted">Track your learning progress and access your courses</p>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-blue-50 rounded-xl p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-primary">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900" data-bind="user.enrolledCourses">5</div>
+                            <div class="text-muted">Enrolled Courses</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 rounded-xl p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-secondary">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900" data-bind="user.completedCourses">2</div>
+                            <div class="text-muted">Completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-2xl font-bold text-gray-900" data-bind="user.studyHours">47</div>
+                            <div class="text-muted">Hours Learned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Courses -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Continue Learning</h3>
+                
+                <!-- @MAP: userCourses.filter(c => !c.completed).map(course => ( -->
+                <div class="space-y-4">
+                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <!-- Course thumbnail showing web development content -->
+                                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&w=80&h=80&fit=crop" alt="Web Development Course" class="w-16 h-16 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900" data-bind="course.title">Complete Web Development Bootcamp</h4>
+                                    <p class="text-muted text-sm" data-bind="course.instructor">by John Smith</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 65%" data-bind="course.progressPercent"></div>
+                                        </div>
+                                        <span class="ml-3 text-sm text-muted" data-bind="course.progress">65% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Continue</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <!-- Data science course content -->
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&w=80&h=80&fit=crop" alt="Data Science Course" class="w-16 h-16 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900">Python for Data Science</h4>
+                                    <p class="text-muted text-sm">by Dr. Sarah Johnson</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 30%"></div>
+                                        </div>
+                                        <span class="ml-3 text-sm text-muted">30% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">Continue</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Upcoming Sessions -->
+            <div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">My Booked Sessions</h3>
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-900">Advanced React Patterns & Performance</h4>
+                            <p class="text-muted">Dec 15, 2024 • 2:00 PM EST • with Mike Chen</p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button class="text-muted hover:text-gray-900 px-4 py-2 border border-gray-300 rounded-lg">Cancel</button>
+                            <button class="bg-secondary hover:bg-green-700 text-white px-4 py-2 rounded-lg">Join Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StudentDashboard -->
+
+    <!-- @COMPONENT: InstructorDashboard [instructorCourses, earnings] -->
+    <section class="py-16 bg-white hidden" id="instructorDashboard">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Instructor Dashboard</h2>
+                <p class="text-lg text-muted">Manage your courses and track your teaching performance</p>
+            </div>
+
+            <!-- Instructor Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="instructor.totalStudents">2,341</div>
+                    <div class="text-muted">Total Students</div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="instructor.totalCourses">8</div>
+                    <div class="text-muted">Active Courses</div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="instructor.avgRating">4.8</div>
+                    <div class="text-muted">Average Rating</div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="instructor.earnings">$12,450</div>
+                    <div class="text-muted">This Month</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Course Management -->
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">My Courses</h3>
+                        <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium">Create Course</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900">Complete Web Development Bootcamp</h4>
+                                    <p class="text-muted text-sm">Published • 1,245 students enrolled</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-muted hover:text-gray-900 p-2">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="text-muted hover:text-red-600 p-2">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-muted">
+                                <span>Rating: 4.8/5.0</span>
+                                <span>$89 • 45% commission</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Sessions -->
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">Live Sessions</h3>
+                        <button class="bg-secondary hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium">Schedule Session</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900">Advanced React Patterns</h4>
+                                    <p class="text-muted text-sm">Dec 15, 2024 • 2:00 PM EST</p>
+                                </div>
+                                <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-medium">Live</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-muted">
+                                <span>12/25 seats booked</span>
+                                <span>$49 per seat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: InstructorDashboard -->
+
+    <!-- @COMPONENT: AdminDashboard [platformStats, userManagement] -->
+    <section class="py-16 bg-white hidden" id="adminDashboard">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h2>
+                <p class="text-lg text-muted">Platform management and analytics</p>
+            </div>
+
+            <!-- Admin Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-blue-50 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="admin.totalUsers">25,341</div>
+                    <div class="text-muted">Total Users</div>
+                    <div class="text-sm text-secondary">+12% this month</div>
+                </div>
+                <div class="bg-green-50 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="admin.totalRevenue">$142,580</div>
+                    <div class="text-muted">Revenue</div>
+                    <div class="text-sm text-secondary">+8% this month</div>
+                </div>
+                <div class="bg-purple-50 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="admin.activeCourses">487</div>
+                    <div class="text-muted">Active Courses</div>
+                    <div class="text-sm text-secondary">+5% this month</div>
+                </div>
+                <div class="bg-yellow-50 rounded-xl p-6">
+                    <div class="text-3xl font-bold text-gray-900 mb-2" data-bind="admin.completionRate">73%</div>
+                    <div class="text-muted">Completion Rate</div>
+                    <div class="text-sm text-secondary">+3% this month</div>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="border-b border-gray-200 mb-8">
+                <nav class="flex space-x-8">
+                    <button class="border-b-2 border-primary text-primary py-2 px-1 text-sm font-medium">Users</button>
+                    <button class="border-b-2 border-transparent text-muted hover:text-gray-700 py-2 px-1 text-sm font-medium">Courses</button>
+                    <button class="border-b-2 border-transparent text-muted hover:text-gray-700 py-2 px-1 text-sm font-medium">Payments</button>
+                    <button class="border-b-2 border-transparent text-muted hover:text-gray-700 py-2 px-1 text-sm font-medium">Analytics</button>
+                </nav>
+            </div>
+
+            <!-- User Management Table -->
+            <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">User Management</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- @MAP: users.map(user => ( -->
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <!-- User profile photo -->
+                                        <img class="h-10 w-10 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" alt="User John Doe" data-mock="true">
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900" data-bind="user.name">John Doe</div>
+                                            <div class="text-sm text-gray-500" data-bind="user.email">john@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800" data-bind="user.role">Student</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" data-bind="user.joinDate">Dec 1, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800" data-bind="user.status">Active</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-primary hover:text-blue-900 mr-3">Edit</button>
+                                    <button class="text-accent hover:text-red-900">Suspend</button>
+                                </td>
+                            </tr>
+                            <!-- @END_MAP )) -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AdminDashboard -->
+
+    <!-- @COMPONENT: AuthModals [loginModal, registerModal] -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Sign In</h3>
+                    <button onclick="hideLoginModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form data-implementation="Should validate credentials via API">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email" required data-mock="true">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your password" required data-mock="true">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium mb-4" data-event="click:handleLogin">Sign In</button>
+                </form>
+                
+                <div class="text-center">
+                    <p class="text-sm text-muted mb-4">Or sign in with</p>
+                    <div class="flex space-x-4">
+                        <button class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-medium">Google</button>
+                        <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium">LinkedIn</button>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-muted">Don't have an account? <button onclick="showRegisterModal()" class="text-primary hover:text-blue-700 font-medium">Sign up</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Get Started</h3>
+                    <button onclick="hideRegisterModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form data-implementation="Should create new user account via API">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your full name" required data-mock="true">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email" required data-mock="true">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Create a password" required data-mock="true">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">I want to</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            <option value="student">Learn new skills (Student)</option>
+                            <option value="instructor">Teach and share knowledge (Instructor)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium mb-4" data-event="click:handleRegister">Create Account</button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-muted">Already have an account? <button onclick="showLoginModal()" class="text-primary hover:text-blue-700 font-medium">Sign in</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AuthModals -->
+
+    <!-- @COMPONENT: Footer [links, companyInfo] -->
+    <footer class="bg-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">LearnPro</h3>
+                    <p class="text-gray-300 mb-4">Empowering learners worldwide with expert-led courses and live training sessions.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.042-3.441.219-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.653 2.567-.992 3.992-.282 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.749.097.118.112.221.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Learn</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Browse Courses</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Live Sessions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Learning Paths</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Certificates</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Teach</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Become Instructor</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Teaching Resources</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Course Creation</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Instructor Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 LearnPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // Modal Management
+            function showLoginModal() {
+                document.getElementById('loginModal').classList.remove('hidden');
+                hideRegisterModal();
+            }
+
+            function hideLoginModal() {
+                document.getElementById('loginModal').classList.add('hidden');
+            }
+
+            function showRegisterModal() {
+                document.getElementById('registerModal').classList.remove('hidden');
+                hideLoginModal();
+            }
+
+            function hideRegisterModal() {
+                document.getElementById('registerModal').classList.add('hidden');
+            }
+
+            function toggleDropdown() {
+                const dropdown = document.getElementById('dropdownMenu');
+                dropdown.classList.toggle('hidden');
+            }
+
+            // View Management
+            function showCourses() {
+                // TODO: Implement navigation to courses section
+                console.log('Navigate to courses');
+            }
+
+            function showLiveSessions() {
+                // TODO: Implement navigation to live sessions section
+                console.log('Navigate to live sessions');
+            }
+
+            // Make functions globally available
+            window.showLoginModal = showLoginModal;
+            window.hideLoginModal = hideLoginModal;
+            window.showRegisterModal = showRegisterModal;
+            window.hideRegisterModal = hideRegisterModal;
+            window.toggleDropdown = toggleDropdown;
+            window.showCourses = showCourses;
+            window.showLiveSessions = showLiveSessions;
+
+            // Close modals when clicking outside
+            document.addEventListener('click', function(event) {
+                const loginModal = document.getElementById('loginModal');
+                const registerModal = document.getElementById('registerModal');
+                
+                if (event.target === loginModal) {
+                    hideLoginModal();
+                }
+                if (event.target === registerModal) {
+                    hideRegisterModal();
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const userMenu = document.getElementById('userMenu');
+                const dropdown = document.getElementById('dropdownMenu');
+                
+                if (userMenu && !userMenu.contains(event.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            // Simulate user authentication state change
+            function simulateLogin() {
+                const userMenu = document.getElementById('userMenu');
+                const authButtons = document.querySelector('.flex.items-center.space-x-2');
+                
+                if (userMenu && authButtons) {
+                    userMenu.classList.remove('hidden');
+                    authButtons.classList.add('hidden');
+                }
+            }
+
+            // TODO: Implement actual authentication logic
+            // TODO: Implement API calls for course enrollment
+            // TODO: Implement payment processing
+            // TODO: Implement real-time updates for live sessions
+            // TODO: Implement file upload functionality
+            // TODO: Implement progress tracking
+            // TODO: Implement admin panel functionality
+        })();
+    </script>
+</body>
+</html>

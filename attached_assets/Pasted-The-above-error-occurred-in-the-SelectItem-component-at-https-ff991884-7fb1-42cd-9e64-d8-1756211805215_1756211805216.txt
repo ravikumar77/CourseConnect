@@ -1,0 +1,39 @@
+The above error occurred in the <SelectItem> component:
+
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-select.js?v=da870308:857:7
+    at _c11 (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/src/components/ui/select.tsx:208:13)
+    at div
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-PALV7G7K.js?v=da870308:42:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:79:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:56:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4D3KVZHR.js?v=da870308:39:15
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-select.js?v=da870308:768:13
+    at div
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:79:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:56:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4D3KVZHR.js?v=da870308:39:15
+    at Provider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-XIZKKOCE.js?v=da870308:22:15)
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-select.js?v=da870308:311:58
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:79:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-LXTJ4TFU.js?v=da870308:56:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-PALV7G7K.js?v=da870308:42:13
+    at https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-6B6NJQRG.js?v=da870308:260:22
+    at SelectPortal
+    at _c7 (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/src/components/ui/select.tsx:123:12)
+    at Provider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-XIZKKOCE.js?v=da870308:22:15)
+    at Provider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-XIZKKOCE.js?v=da870308:22:15)
+    at CollectionProvider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4D3KVZHR.js?v=da870308:29:13)
+    at Provider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-XIZKKOCE.js?v=da870308:22:15)
+    at Provider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-XIZKKOCE.js?v=da870308:22:15)
+    at Popper (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-6MJXKNUM.js?v=da870308:1955:11)
+    at Select (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-select.js?v=da870308:99:5)
+    at div
+    at div
+    at div
+    at Courses (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/src/pages/courses.tsx:30:39)
+    at Route (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=da870308:323:16)
+    at Switch (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=da870308:379:17)
+    at Router
+    at AuthProvider (https://ff991884-7fb1-42cd-9e64-d8d6187de6c9-00-8bj4umht7q6t.picard.replit.dev/src/hooks/use-auth.tsx:27:32)
+    at Provider…
+A  must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
